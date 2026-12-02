@@ -12,7 +12,7 @@ final class SwoirTests: XCTestCase {
     // calls in individual tests then succeed as no-ops.
     override class func setUp() {
         super.setUp()
-        _ = try! Swoirenberg.setup_srs(circuit_size: 65536)
+        _ = try! Swoirenberg.setup_srs(circuit_size: 65536, srs_path: TestSRS.path(circuitSize: 65536))
     }
 
     func testProveVerifySuccess_x_not_eq_y() throws {
