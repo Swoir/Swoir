@@ -14,8 +14,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Swoir/Swoirenberg.git",
       "state" : {
-        "revision" : "0be7e5e5e83799f995dacb3356ed7a9d427c638c",
-        "version" : "1.0.0-2"
+        "revision" : "7de2a75c229933dc60fc6267abe950ebe2ec2795",
+        "version" : "1.0.0-3"
       }
     }
   ],

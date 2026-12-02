@@ -1,7 +1,7 @@
 # Swoir
 
-![Version](https://img.shields.io/badge/version-1.0.0--2-darkviolet)
-[![Noir](https://img.shields.io/badge/Noir-1.0.0--2-darkviolet)](https://github.com/Swoir/Swoirenberg)
+![Version](https://img.shields.io/badge/version-1.0.0--3-darkviolet)
+[![Noir](https://img.shields.io/badge/Noir-1.0.0--3-darkviolet)](https://github.com/Swoir/Swoirenberg)
 [![Swift 5](https://img.shields.io/badge/Swift-5-blue.svg)](https://developer.apple.com/swift/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green)](https://opensource.org/license/apache-2-0)
 
@@ -19,7 +19,7 @@ let package = Package(
     platforms: [ .macOS(.v13), .iOS(.v15) ],
     // ...
     dependencies: [
-        .package(url: "https://github.com/Swoir/Swoir.git", exact: "1.0.0-2")
+        .package(url: "https://github.com/Swoir/Swoir.git", exact: "1.0.0-3")
     ],
     // ...
     targets: [
@@ -39,9 +39,10 @@ let swoir = Swoir(backend: Swoirenberg.self)
 let manifest = URL(fileURLWithPath: "x_not_eq_y.json")
 let circuit = try swoir.createCircuit(manifest: manifest)
 
-// Setup the SRS for the circuit
+// Setup the SRS for the circuit from a local file: Swoir does not download it.
+// The file holds the start of https://crs.aztec.network/g1.dat, 64 bytes per point.
 // Must be called before proving or verifying
-try circuit.setupSrs()
+try circuit.setupSrs(srs_path: "g1.dat")
 
 let proof = try circuit.prove([ "x": 1, "y": 2 ])
 let verified = try circuit.verify(proof)
